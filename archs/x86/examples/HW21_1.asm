@@ -230,11 +230,11 @@ main:
 
     ; a1 <= a2 unsigned
     mov rbx, [a1]
-    mov rax, rcx
+    mov rax, rbx
     sal rax, 63
     sar rax, 63
     mov rcx, [a2]
-    mov rdx, rbx
+    mov rdx, rcx
     sal rdx, 63
     sar rdx, 63
     sub rax, rdx 
@@ -265,6 +265,45 @@ main:
     pop rcx
     add rbx, rcx     
     push rbx
+
+    ; over flow check
+    mov rbx, [a1]
+    mov rax, rbx
+    sal rax, 63
+    sar rax, 63
+    mov rcx, [a2]
+    mov rdx, rcx
+    sal rdx, 63
+    sar rdx, 63
+    add rax, rdx 
+    shr rax, 1 ; check if we have a carry
+    shr rcx, 1
+    shr rbx, 1
+    add rcx, rbx
+    add rcx, rax
+    shr rcx, 63
+    sub rcx, 1
+    mov rbx, rcx
+    and rcx, false
+    not rbx
+    and rbx, true
+    add rbx, rcx
+    mov rax, [_id]
+    sub rax, 9
+    shr rax, 63
+    push rax
+    mov rax, [_id]
+    sub rax, 9
+    imul rax, -1
+    shr rax, 63
+    pop rcx
+    add rax, rcx
+    sub rax, 1
+    and rbx, rax
+    pop rcx
+    add rbx, rcx     
+    push rbx
+    ; 18446744073709551616
 
     ; Choosing the print method
     ; fmt_out if id < 5
