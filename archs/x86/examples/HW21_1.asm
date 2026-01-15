@@ -2,13 +2,14 @@ section .data
     fmt_in: db " %ld %ld %ld", 0
     fmt_out_int: db "%ld", 10, 0
     fmt_out_str: db "%s", 10, 0
-    true: db "TRUE", 0
+    true: db "TRUE", 0, 0
     false: db "FALSE", 0
 
 section .bss
     _id: resq 1
     a1: resq 1
     a2: resq 1
+    ; TorF: resq 1
 
 section .text
     global main
@@ -148,8 +149,15 @@ main:
     lea rcx, [fmt_out_int]
     and rcx, rax
     add rbx, rcx
+    ; pop rcx
+    not rax
+    and rax, true
+    pop rcx
+    add rax, rcx
+    push rax
     ;Printing whether integer or string
-    pop rsi
+    pop qword rdx
+    lea rsi, [rdx]
     mov rdi, rbx
     xor eax, eax
     call printf
