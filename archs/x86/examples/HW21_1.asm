@@ -143,9 +143,6 @@ main:
     sub rax, 1
     lea rbx, [fmt_out_str]
     and rbx, rax
-    pop rdx
-    and rdx, rax
-    push rdx ; making sure the value suits the id
     ; fmt_out if id > 4
     not rax
     lea rcx, [fmt_out_int]
