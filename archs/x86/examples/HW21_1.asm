@@ -163,6 +163,109 @@ main:
     add rbx, rcx     
     push rbx
 
+    ; a1 >= a2
+    mov rcx, [a1]
+    mov rbx, [a2]
+    sub rcx, rbx
+    shr rcx, 63
+    sub rcx, 1
+    mov rbx, rcx
+    and rcx, true
+    not rbx
+    and rbx, false
+    add rbx, rcx
+    mov rax, [_id]
+    sub rax, 6
+    shr rax, 63
+    push rax
+    mov rax, [_id]
+    sub rax, 6
+    imul rax, -1
+    shr rax, 63
+    pop rcx
+    add rax, rcx
+    sub rax, 1
+    and rbx, rax
+    pop rcx
+    add rbx, rcx     
+    push rbx
+
+    ; a1 < a2 unsigned
+    mov rcx, [a1]
+    mov rax, rcx
+    sal rax, 63
+    sar rax, 63
+    mov rbx, [a2]
+    mov rdx, rbx
+    sal rdx, 63
+    sar rdx, 63
+    sub rax, rdx 
+    shr rax, 63 ; keep sign of substraction of lower bits
+    shr rcx, 1
+    shr rbx, 1
+    sub rcx, rbx
+    sub rcx, rax
+    shr rcx, 63
+    sub rcx, 1
+    mov rbx, rcx
+    and rcx, false
+    not rbx
+    and rbx, true
+    add rbx, rcx
+    mov rax, [_id]
+    sub rax, 7
+    shr rax, 63
+    push rax
+    mov rax, [_id]
+    sub rax, 7
+    imul rax, -1
+    shr rax, 63
+    pop rcx
+    add rax, rcx
+    sub rax, 1
+    and rbx, rax
+    pop rcx
+    add rbx, rcx     
+    push rbx
+
+    ; a1 <= a2 unsigned
+    mov rbx, [a1]
+    mov rax, rcx
+    sal rax, 63
+    sar rax, 63
+    mov rcx, [a2]
+    mov rdx, rbx
+    sal rdx, 63
+    sar rdx, 63
+    sub rax, rdx 
+    shr rax, 63 ; keep sign of substraction of lower bits
+    shr rcx, 1
+    shr rbx, 1
+    sub rcx, rbx
+    sub rcx, rax
+    shr rcx, 63
+    sub rcx, 1
+    mov rbx, rcx
+    and rcx, true
+    not rbx
+    and rbx, false
+    add rbx, rcx
+    mov rax, [_id]
+    sub rax, 8
+    shr rax, 63
+    push rax
+    mov rax, [_id]
+    sub rax, 8
+    imul rax, -1
+    shr rax, 63
+    pop rcx
+    add rax, rcx
+    sub rax, 1
+    and rbx, rax
+    pop rcx
+    add rbx, rcx     
+    push rbx
+
     ; Choosing the print method
     ; fmt_out if id < 5
     mov rax, [_id]
