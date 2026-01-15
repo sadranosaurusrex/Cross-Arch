@@ -136,6 +136,33 @@ main:
     add rbx, rcx     
     push rbx
 
+    ; a1 > a2
+    mov rbx, [a1]
+    mov rcx, [a2]
+    sub rcx, rbx
+    shr rcx, 63
+    sub rcx, 1
+    mov rbx, rcx
+    and rcx, false
+    not rbx
+    and rbx, true
+    add rbx, rcx
+    mov rax, [_id]
+    sub rax, 5
+    shr rax, 63
+    push rax
+    mov rax, [_id]
+    sub rax, 5
+    imul rax, -1
+    shr rax, 63
+    pop rcx
+    add rax, rcx
+    sub rax, 1
+    and rbx, rax
+    pop rcx
+    add rbx, rcx     
+    push rbx
+
     ; Choosing the print method
     ; fmt_out if id < 5
     mov rax, [_id]
@@ -149,12 +176,11 @@ main:
     lea rcx, [fmt_out_int]
     and rcx, rax
     add rbx, rcx
+    ; not rax
+    ; and rax, true
     ; pop rcx
-    not rax
-    and rax, true
-    pop rcx
-    add rax, rcx
-    push rax
+    ; add rax, rcx
+    ; push rax
     ;Printing whether integer or string
     pop qword rdx
     lea rsi, [rdx]
