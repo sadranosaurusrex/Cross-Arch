@@ -180,10 +180,24 @@ main:
 
     ; a1 >= a2
     mov rcx, [a1]
+    mov rax, rcx
+    shr rax, 63
+    sub rax, 1
+    mov rsi, rax
+    not rax
     mov rbx, [a2]
+    mov rdx, rbx
+    shr rdx, 63
+    sub rdx, 1
+    and rax, rdx
+    not rdx
+    and rdx, rsi
     sub rcx, rbx
     shr rcx, 63
     sub rcx, 1
+    not rax
+    and rcx, rax
+    or rcx, rdx
     mov rbx, rcx
     and rcx, true
     not rbx
