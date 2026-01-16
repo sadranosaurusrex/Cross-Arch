@@ -138,10 +138,24 @@ main:
 
     ; a1 > a2
     mov rbx, [a1]
+    mov rax, rbx
+    shr rax, 63
+    sub rax, 1
+    mov rsi, rax
+    not rax
     mov rcx, [a2]
+    mov rdx, rcx
+    shr rdx, 63
+    sub rdx, 1
+    and rax, rdx
+    not rdx
+    and rdx, rsi
     sub rcx, rbx
     shr rcx, 63
     sub rcx, 1
+    not rdx
+    and rcx, rdx
+    or rcx, rax
     mov rbx, rcx
     and rcx, false
     not rbx
@@ -162,6 +176,7 @@ main:
     pop rcx
     add rbx, rcx     
     push rbx
+    ; -9223372036854775807
 
     ; a1 >= a2
     mov rcx, [a1]
