@@ -115,8 +115,8 @@ main:
     xor rax, rax
     xor rdx, rdx
     mov rax, 1
-    mul rbx
-    mul rcx
+    imul rbx
+    imul rcx
     push rdx ;last 64 bits
     ; push rax ;first 64 bits
     mov rax, [_id]
@@ -296,27 +296,31 @@ main:
     push rbx
 
     ; over flow check
-    mov rbx, [a1]
-    mov rax, rbx
-    sal rax, 63
-    sar rax, 63
+    mov rbx, [a1] ; when both are negative
     mov rcx, [a2]
-    mov rdx, rcx
-    sal rdx, 63
-    sar rdx, 63
-    add rax, rdx 
-    shr rax, 1 ; check if we have a carry
-    shr rcx, 1
-    shr rbx, 1
-    add rcx, rbx
-    add rcx, rax
-    shr rcx, 63
-    sub rcx, 1
-    mov rbx, rcx
-    and rcx, false
+        mov rax, rbx
+        mov rdx, rcx
+        shr rax, 63
+        shr rdx, 63
+    add rbx, rcx
+    shr rbx, 63
+    mov rcx, rbx
+    not rbx
+    and rbx, rax
+    and rbx, rdx
+    not rax
+    not rdx
+    and rcx, rax
+    and rcx, rdx
+    or  rbx, rcx
+    dec rbx
+    mov rcx, rbx
     not rbx
     and rbx, true
+    and rcx, false
     add rbx, rcx
+    mov rsi, rbx
+    
     mov rax, [_id]
     sub rax, 9
     shr rax, 63
