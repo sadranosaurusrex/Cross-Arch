@@ -9,7 +9,7 @@ apply_filter_simd:
     push rbp
     mov rbp, rsp
     
-    ; We skip the first and last rows to avoid boundary issues (Edge Case)
+    ; Edge case
     mov r8, 1               ; current_row = 1
     
 .row_loop:
@@ -44,7 +44,7 @@ apply_filter_simd:
 .scalar_fallback:
     ; Handle the remaining pixels of the row or edge pixels
     ; (Simplified for brevity, usually a standard loop)
-    inc r11
+    inc r11                 ; decrement column to make space for our process. 
     cmp r11, rdx
     jl .col_loop
 
