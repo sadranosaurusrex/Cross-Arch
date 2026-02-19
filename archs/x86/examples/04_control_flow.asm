@@ -59,7 +59,7 @@ _start:
     
     print_str msg_loop
     
-    mov     rcx, 5          ; Initialize counter
+    mov     rcx, 13          ; Initialize counter
 
 .my_loop:
     ; Body of the loop
